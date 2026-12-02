@@ -1,0 +1,25 @@
+﻿@model MountFinalProject.Models.Resort
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>@Model.Name</h1>
+<dl class="row">
+    <dt class="col-sm-3">Region</dt>
+    <dd class="col-sm-9">@Model.Region</dd>
+    <dt class="col-sm-3">Vertical drop</dt>
+    <dd class="col-sm-9">@Model.VerticalDropFeet.ToString("N0") ft</dd>
+    <dt class="col-sm-3">Skiable acres</dt>
+    <dd class="col-sm-9">@Model.SkiableAcres.ToString("N0")</dd>
+    <dt class="col-sm-3">Avg. snowfall</dt>
+    <dd class="col-sm-9">@Model.AvgSnowfallInches in/year</dd>
+    <dt class="col-sm-3">Best for</dt>
+    <dd class="col-sm-9">@Model.Difficulty</dd>
+    <dt class="col-sm-3">Visited</dt>
+    <dd class="col-sm-9">@(Model.IHaveVisited ? "Yes" : "Not yet")</dd>
+    <dt class="col-sm-3">My rating</dt>
+    <dd class="col-sm-9">@Model.MyRating / 10</dd>
+    <dt class="col-sm-3">Notes</dt>
+    <dd class="col-sm-9">@Model.Notes</dd>
+</dl>
+<a asp-action="Index" class="btn btn-secondary">Back to resorts</a>

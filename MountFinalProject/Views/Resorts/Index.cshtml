@@ -1,0 +1,38 @@
+﻿@model IEnumerable<MountFinalProject.Models.Resort>
+@{
+    ViewData["Title"] = "Ski Resorts";
+}
+
+<h1>Ski Resort Tracker</h1>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Resort</th>
+            <th>Region</th>
+            <th>Vertical (ft)</th>
+            <th>Acres</th>
+            <th>Snowfall (in)</th>
+            <th>Level</th>
+            <th>Visited?</th>
+            <th>Rating</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Name</td>
+                <td>@r.Region</td>
+                <td>@r.VerticalDropFeet.ToString("N0")</td>
+                <td>@r.SkiableAcres.ToString("N0")</td>
+                <td>@r.AvgSnowfallInches</td>
+                <td>@r.Difficulty</td>
+                <td>@(r.IHaveVisited ? "Yes" : "Not yet")</td>
+                <td>@r.MyRating / 10</td>
+                <td><a asp-action="Details" asp-route-id="@r.Id">Details</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

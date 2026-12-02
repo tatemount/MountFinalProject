@@ -1,8 +1,25 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="hero text-center">
+    <h1 class="display-4">Welcome to Powder Days</h1>
+    <p class="lead">A site about my favorite hobby: skiing.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <h3>Why I ski</h3>
+        <p>I go skiing because it is very freeing. It allows me to connect with nature and clear my mind. On the slopes, I feel completely present and at peace.</p>
+    </div>
+    <div class="col-md-4">
+        <h3>Explore resorts</h3>
+        <p>Check out the resorts on my list, with stats on vertical drop, snowfall, and more.</p>
+        <a asp-controller="Resorts" asp-action="Index" class="btn btn-primary">See the resorts</a>
+    </div>
+    <div class="col-md-4">
+        <h3>Get the gear</h3>
+        <p>New to skiing? Here is what you need before your first day on the mountain.</p>
+        <a asp-controller="Home" asp-action="Gear" class="btn btn-outline-primary">Gear guide</a>
+    </div>
 </div>
